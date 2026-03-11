@@ -1,0 +1,772 @@
+file 34000 1773099195                                           
+version 3
+run NoDefense-0-20260309-19:33:15-450844
+attr configname NoDefense
+attr datetime 20260309-19:33:15
+attr datetimef 20260309-193315
+attr experiment NoDefense
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network UasMtdTestbed
+attr processid 450844
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config description "Baseline: 고정 IP/포트, MTD 없음 (논문 Table IX Row 1)"
+config *.numDecoyDrones 0
+config *.attacker.numApps 2
+config *.attacker.app[0].typename UdpBasicApp
+config *.attacker.app[0].destAddresses "\"10.13.0.2\""
+config *.attacker.app[0].destPort 14550
+config *.attacker.app[0].localPort 15000
+config *.attacker.app[0].messageLength 50B
+config *.attacker.app[0].sendInterval 0.1s
+config *.attacker.app[0].startTime 30s
+config *.attacker.app[1].typename UdpBasicApp
+config *.attacker.app[1].destAddresses "\"10.13.0.3\""
+config *.attacker.app[1].destPort 14550
+config *.attacker.app[1].localPort 15001
+config *.attacker.app[1].messageLength 76B
+config *.attacker.app[1].sendInterval 0.2s
+config *.attacker.app[1].startTime 60s
+config *.visualizer.typename ""
+config *.visualizer.typename IntegratedVisualizer
+config network UasMtdTestbed
+config sim-time-limit 400s
+config repeat 50
+config seed-set 0
+config output-vector-file results/NoDefense-0.vec
+config output-scalar-file results/NoDefense-0.sca
+config **.result-recording-modes default,+histogram
+config *.visualizer.*.mobilityVisualizer.displayMobility true
+config *.visualizer.*.mobilityVisualizer.displayMovementTrail true
+config *.visualizer.*.networkRouteVisualizer.displayRoutes true
+config *.radioMedium.typename Ieee80211ScalarRadioMedium
+config *.radioMedium.backgroundNoise.power -110dBm
+config *.radioMedium.pathLoss.typename FreeSpacePathLoss
+config *.*.wlan[0].typename Ieee80211Interface
+config *.*.wlan[0].mgmt.typename Ieee80211MgmtAdhoc
+config *.*.wlan[0].agent.typename ""
+config *.*.wlan[0].radio.typename Ieee80211ScalarRadio
+config *.*.wlan[0].radio.bandName "\"5 GHz\""
+config *.*.wlan[0].radio.channelNumber 0
+config *.*.wlan[0].radio.transmitter.power 20mW
+config *.*.wlan[0].radio.receiver.sensitivity -85dBm
+config *.*.wlan[0].radio.receiver.snirThreshold 4dB
+config *.configurator.config "xml(\"<config>     <interface hosts='flightController'  address='10.13.0.2'   netmask='255.255.255.0'/>     <interface hosts='companionComputer' address='10.13.0.3'   netmask='255.255.255.0'/>     <interface hosts='groundStation'     address='10.13.0.4'   netmask='255.255.255.0'/>     <interface hosts='simulator'         address='10.13.0.5'   netmask='255.255.255.0'/>     <interface hosts='decoyGateway'      address='10.13.0.7'   netmask='255.255.255.0'/>     <interface hosts='honeyDrone[0]'     address='10.13.0.100' netmask='255.255.255.0'/>     <interface hosts='honeyDrone[1]'     address='10.13.0.101' netmask='255.255.255.0'/>     <interface hosts='edgeGateway'       address='10.13.0.254' netmask='255.255.255.0'/>     <interface hosts='attacker'          address='10.13.0.200' netmask='255.255.255.0'/>     <autoroute metric='hopCount'/> </config>\")"
+config *.*.routing.typename Aodv
+config *.*.hasIpv4 true
+config *.*.forwarding true
+config *.flightController.mobility.typename CircleMobility
+config *.flightController.mobility.cx 400m
+config *.flightController.mobility.cy 250m
+config *.flightController.mobility.cz 50m
+config *.flightController.mobility.r 80m
+config *.flightController.mobility.speed 10mps
+config *.flightController.mobility.startAngle 0deg
+config *.companionComputer.mobility.typename CircleMobility
+config *.companionComputer.mobility.cx 400m
+config *.companionComputer.mobility.cy 250m
+config *.companionComputer.mobility.cz 50m
+config *.companionComputer.mobility.r 80m
+config *.companionComputer.mobility.speed 10mps
+config *.companionComputer.mobility.startAngle 180deg
+config *.groundStation.mobility.typename StationaryMobility
+config *.groundStation.mobility.initialX 400m
+config *.groundStation.mobility.initialY 550m
+config *.groundStation.mobility.initialZ 0m
+config *.simulator.mobility.typename StationaryMobility
+config *.simulator.mobility.initialX 500m
+config *.simulator.mobility.initialY 300m
+config *.simulator.mobility.initialZ 0m
+config *.decoyGateway.mobility.typename StationaryMobility
+config *.decoyGateway.mobility.initialX 200m
+config *.decoyGateway.mobility.initialY 400m
+config *.decoyGateway.mobility.initialZ 0m
+config *.honeyDrone[0].mobility.typename CircleMobility
+config *.honeyDrone[0].mobility.cx 500m
+config *.honeyDrone[0].mobility.cy 300m
+config *.honeyDrone[0].mobility.cz 45m
+config *.honeyDrone[0].mobility.r 60m
+config *.honeyDrone[0].mobility.speed 8mps
+config *.honeyDrone[0].mobility.startAngle 90deg
+config *.honeyDrone[1].mobility.typename CircleMobility
+config *.honeyDrone[1].mobility.cx 300m
+config *.honeyDrone[1].mobility.cy 300m
+config *.honeyDrone[1].mobility.cz 45m
+config *.honeyDrone[1].mobility.r 60m
+config *.honeyDrone[1].mobility.speed 8mps
+config *.honeyDrone[1].mobility.startAngle 270deg
+config *.edgeGateway.mobility.typename StationaryMobility
+config *.edgeGateway.mobility.initialX 750m
+config *.edgeGateway.mobility.initialY 250m
+config *.edgeGateway.mobility.initialZ 0m
+config *.attacker.mobility.typename StationaryMobility
+config *.attacker.mobility.initialX 750m
+config *.attacker.mobility.initialY 450m
+config *.attacker.mobility.initialZ 0m
+config *.flightController.numApps 2
+config *.flightController.app[0].typename UdpBasicApp
+config *.flightController.app[0].destAddresses "\"10.13.0.4\""
+config *.flightController.app[0].destPort 14550
+config *.flightController.app[0].localPort 14551
+config *.flightController.app[0].messageLength 50B
+config *.flightController.app[0].sendInterval 1s
+config *.flightController.app[0].startTime 1s
+config *.flightController.app[1].typename UdpBasicApp
+config *.flightController.app[1].destAddresses "\"10.13.0.3\""
+config *.flightController.app[1].destPort 14550
+config *.flightController.app[1].localPort 14552
+config *.flightController.app[1].messageLength 76B
+config *.flightController.app[1].sendInterval 0.1s
+config *.flightController.app[1].startTime 1s
+config *.companionComputer.numApps 1
+config *.companionComputer.app[0].typename UdpBasicApp
+config *.companionComputer.app[0].destAddresses "\"10.13.0.4\""
+config *.companionComputer.app[0].destPort 14550
+config *.companionComputer.app[0].localPort 14550
+config *.companionComputer.app[0].messageLength 76B
+config *.companionComputer.app[0].sendInterval 0.1s
+config *.companionComputer.app[0].startTime 1.5s
+config *.groundStation.numApps 2
+config *.groundStation.app[0].typename UdpSink
+config *.groundStation.app[0].localPort 14550
+config *.groundStation.app[1].typename UdpBasicApp
+config *.groundStation.app[1].destAddresses "\"10.13.0.2\""
+config *.groundStation.app[1].destPort 14550
+config *.groundStation.app[1].localPort 14553
+config *.groundStation.app[1].messageLength 40B
+config *.groundStation.app[1].sendInterval 0.5s
+config *.groundStation.app[1].startTime 2s
+config *.simulator.numApps 1
+config *.simulator.app[0].typename UdpBasicApp
+config *.simulator.app[0].destAddresses "\"10.13.0.2\""
+config *.simulator.app[0].destPort 14551
+config *.simulator.app[0].localPort 5760
+config *.simulator.app[0].messageLength 50B
+config *.simulator.app[0].sendInterval 0.1s
+config *.simulator.app[0].startTime 1s
+config *.decoyGateway.numApps 1
+config *.decoyGateway.app[0].typename UdpSink
+config *.decoyGateway.app[0].localPort 14550
+config *.honeyDrone[*].numApps 2
+config *.honeyDrone[*].app[0].typename UdpBasicApp
+config *.honeyDrone[*].app[0].destAddresses "\"10.13.0.2 10.13.0.200\""
+config *.honeyDrone[*].app[0].destPort 14550
+config *.honeyDrone[*].app[0].localPort 14550
+config *.honeyDrone[*].app[0].messageLength 50B
+config *.honeyDrone[*].app[0].sendInterval 1s
+config *.honeyDrone[*].app[0].startTime "uniform(1s, 2s)"
+config *.honeyDrone[*].app[1].typename UdpSink
+config *.honeyDrone[*].app[1].localPort 14555
+config *.edgeGateway.numApps 1
+config *.edgeGateway.app[0].typename UdpSink
+config *.edgeGateway.app[0].localPort 14550
+
+vector 0 UasMtdTestbed.flightController.wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 1 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 2 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 3 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 4 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 5 UasMtdTestbed.flightController.udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 6 UasMtdTestbed.flightController.udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 7 UasMtdTestbed.flightController.udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 8 UasMtdTestbed.companionComputer.wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 9 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 10 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 11 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 12 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 13 UasMtdTestbed.companionComputer.udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 14 UasMtdTestbed.companionComputer.udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 15 UasMtdTestbed.companionComputer.udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 16 UasMtdTestbed.groundStation.wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 17 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 18 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 19 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 20 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 21 UasMtdTestbed.groundStation.udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 22 UasMtdTestbed.groundStation.udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 23 UasMtdTestbed.groundStation.udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 24 UasMtdTestbed.simulator.wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 25 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 26 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 27 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 28 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 29 UasMtdTestbed.simulator.udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 30 UasMtdTestbed.simulator.udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 31 UasMtdTestbed.simulator.udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 32 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 33 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 34 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 35 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 36 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 37 UasMtdTestbed.decoyGateway.udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 38 UasMtdTestbed.decoyGateway.udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 39 UasMtdTestbed.decoyGateway.udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 40 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 41 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 42 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 43 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 44 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 45 UasMtdTestbed.edgeGateway.udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 46 UasMtdTestbed.edgeGateway.udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 47 UasMtdTestbed.edgeGateway.udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 48 UasMtdTestbed.attacker.wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 49 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 50 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 51 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 52 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 53 UasMtdTestbed.attacker.udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 54 UasMtdTestbed.attacker.udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 55 UasMtdTestbed.attacker.udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 56 UasMtdTestbed.flightController.wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 57 UasMtdTestbed.flightController.wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 58 UasMtdTestbed.companionComputer.wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 59 UasMtdTestbed.companionComputer.wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 60 UasMtdTestbed.groundStation.wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 61 UasMtdTestbed.groundStation.wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 62 UasMtdTestbed.simulator.wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 63 UasMtdTestbed.simulator.wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 64 UasMtdTestbed.decoyGateway.wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 65 UasMtdTestbed.decoyGateway.wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 66 UasMtdTestbed.edgeGateway.wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 67 UasMtdTestbed.edgeGateway.wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 68 UasMtdTestbed.attacker.wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 69 UasMtdTestbed.attacker.wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 70 UasMtdTestbed.flightController.wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 71 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 72 UasMtdTestbed.companionComputer.wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 73 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 74 UasMtdTestbed.groundStation.wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 75 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 76 UasMtdTestbed.simulator.wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 77 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 78 UasMtdTestbed.decoyGateway.wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 79 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 80 UasMtdTestbed.edgeGateway.wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 81 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 82 UasMtdTestbed.attacker.wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 83 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 84 UasMtdTestbed.flightController.wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 85 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 86 UasMtdTestbed.groundStation.wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 87 UasMtdTestbed.simulator.wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 88 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 89 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 90 UasMtdTestbed.attacker.wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 91 UasMtdTestbed.flightController.app[0] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+0	32306 16 0 0 0 0 2 0 0 0 0
+1	32322 40 0 0 0 0 5 0 0 0 0
+2	32362 40 0 0 0 0 5 0 0 0 0
+3	32402 16 0 0 0 0 2 0 0 0 0
+4	32418 16 0 0 0 0 2 0 0 0 0
+5	32434 8 0 0 0 0 1 0 0 0 0
+6	32442 8 0 0 0 0 1 0 0 0 0
+7	32450 8 0 0 0 0 1 0 0 0 0
+8	32458 16 0 0 0 0 2 0 0 0 0
+9	32474 40 0 0 0 0 5 0 0 0 0
+10	32514 45 0 0 0 0 5 0 0 0 0
+11	32559 18 0 0 0 0 2 0 0 0 0
+12	32577 18 0 0 0 0 2 0 0 0 0
+13	32595 9 0 0 0 0 1 0 0 0 0
+14	32604 9 0 0 0 0 1 0 0 0 0
+15	32613 9 0 0 0 0 1 0 0 0 0
+16	32622 18 0 0 0 0 2 0 0 0 0
+17	32640 45 0 0 0 0 5 0 0 0 0
+18	32685 45 0 0 0 0 5 0 0 0 0
+19	32730 18 0 0 0 0 2 0 0 0 0
+20	32748 18 0 0 0 0 2 0 0 0 0
+21	32766 9 0 0 0 0 1 0 0 0 0
+22	32775 9 0 0 0 0 1 0 0 0 0
+23	32784 9 0 0 0 0 1 0 0 0 0
+24	32793 18 0 0 0 0 2 0 0 0 0
+25	32811 45 0 0 0 0 5 0 0 0 0
+26	32856 45 0 0 0 0 5 0 0 0 0
+27	32901 18 0 0 0 0 2 0 0 0 0
+28	32919 18 0 0 0 0 2 0 0 0 0
+29	32937 9 0 0 0 0 1 0 0 0 0
+30	32946 9 0 0 0 0 1 0 0 0 0
+31	32955 9 0 0 0 0 1 0 0 0 0
+32	32964 18 0 0 0 0 2 0 0 0 0
+33	32982 45 0 0 0 0 5 0 0 0 0
+34	33027 45 0 0 0 0 5 0 0 0 0
+35	33072 18 0 0 0 0 2 0 0 0 0
+36	33090 18 0 0 0 0 2 0 0 0 0
+37	33108 9 0 0 0 0 1 0 0 0 0
+38	33117 9 0 0 0 0 1 0 0 0 0
+39	33126 9 0 0 0 0 1 0 0 0 0
+40	33135 18 0 0 0 0 2 0 0 0 0
+41	33153 45 0 0 0 0 5 0 0 0 0
+42	33198 45 0 0 0 0 5 0 0 0 0
+43	33243 18 0 0 0 0 2 0 0 0 0
+44	33261 18 0 0 0 0 2 0 0 0 0
+45	33279 9 0 0 0 0 1 0 0 0 0
+46	33288 9 0 0 0 0 1 0 0 0 0
+47	33297 9 0 0 0 0 1 0 0 0 0
+48	33306 18 0 0 0 0 2 0 0 0 0
+49	33324 45 0 0 0 0 5 0 0 0 0
+50	33369 45 0 0 0 0 5 0 0 0 0
+51	33414 18 0 0 0 0 2 0 0 0 0
+52	33432 18 0 0 0 0 2 0 0 0 0
+53	33450 9 0 0 0 0 1 0 0 0 0
+54	33459 9 0 0 0 0 1 0 0 0 0
+55	33468 9 0 0 0 0 1 0 0 0 0
+56	33477 27 0 0 0 0 3 0 2 2 4
+57	33504 9 0 0 0 0 1 0 0 0 0
+58	33513 27 0 0 0 0 3 0 2 2 4
+59	33540 9 0 0 0 0 1 0 0 0 0
+60	33549 27 0 0 0 0 3 0 2 2 4
+61	33576 9 0 0 0 0 1 0 0 0 0
+62	33585 27 0 0 0 0 3 0 2 2 4
+63	33612 9 0 0 0 0 1 0 0 0 0
+64	33621 27 0 0 0 0 3 0 2 2 4
+65	33648 9 0 0 0 0 1 0 0 0 0
+66	33657 27 0 0 0 0 3 0 2 2 4
+67	33684 9 0 0 0 0 1 0 0 0 0
+68	33693 27 0 0 0 0 3 0 2 2 4
+69	33720 9 0 0 0 0 1 0 0 0 0
+70	33729 9 0 0 0 0 1 1 1 1 1
+71	33738 18 0 0 0 0 2 0 0 0 0
+72	33756 9 0 0 0 0 1 1 1 1 1
+73	33765 18 0 0 0 0 2 0 0 0 0
+74	33783 9 0 0 0 0 1 1 1 1 1
+75	33792 18 0 0 0 0 2 0 0 0 0
+76	33810 9 0 0 0 0 1 1 1 1 1
+77	33819 18 0 0 0 0 2 0 0 0 0
+78	33837 9 0 0 0 0 1 1 1 1 1
+79	33846 18 0 0 0 0 2 0 0 0 0
+80	33864 9 0 0 0 0 1 1 1 1 1
+81	33873 18 0 0 0 0 2 0 0 0 0
+82	33891 9 0 0 0 0 1 1 1 1 1
+83	33900 18 0 0 0 0 2 0 0 0 0
+84	33918 10 0 0 0 0 1 31 31 31 961
+85	33928 10 0 0 0 0 1 31 31 31 961
+86	33938 10 0 0 0 0 1 31 31 31 961
+87	33948 10 0 0 0 0 1 31 31 31 961
+88	33958 10 0 0 0 0 1 31 31 31 961
+89	33968 10 0 0 0 0 1 31 31 31 961
+90	33978 10 0 0 0 0 1 31 31 31 961
+91	33988 11 28 28 1 1 1 50 50 50 2500
+

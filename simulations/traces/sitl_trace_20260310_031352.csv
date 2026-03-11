@@ -1,0 +1,1 @@
+sim_time,msg_type,sys_id,seq,lat_deg7,lon_deg7,alt_mm,groundspeed,roll_rad,pitch_rad,yaw_rad,base_mode,system_status,battery_voltage_mv,satellites_visible,is_spoofed,is_injected,attacker_level

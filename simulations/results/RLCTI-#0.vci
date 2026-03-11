@@ -1,0 +1,2321 @@
+file 6592000 1773099341                                         
+version 3
+run RLCTI-0-20260309-19:35:40-459674
+attr configname RLCTI
+attr datetime 20260309-19:35:40
+attr datetimef 20260309-193540
+attr experiment RLCTI
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network UasMtdTestbed
+attr processid 459674
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config description "RL-CTI MTD (Proposed)"
+config *.attacker.numApps 1
+config *.attacker.app[0].typename UdpBasicApp
+config *.attacker.app[0].destAddresses "\"10.13.0.2\""
+config *.attacker.app[0].destPort 14550
+config *.attacker.app[0].localPort 15000
+config *.attacker.app[0].messageLength 50B
+config *.attacker.app[0].sendInterval 0.05s
+config *.attacker.app[0].startTime 10s
+config network UasMtdTestbed
+config sim-time-limit 400s
+config repeat 5
+config seed-set 0
+config **.result-recording-modes default,-histogram
+config *.radioMedium.typename Ieee80211ScalarRadioMedium
+config *.radioMedium.backgroundNoise.power -110dBm
+config *.*.wlan[0].typename Ieee80211Interface
+config *.*.wlan[0].mgmt.typename Ieee80211MgmtAdhoc
+config *.*.wlan[0].agent.typename ""
+config *.*.wlan[0].radio.typename Ieee80211ScalarRadio
+config *.*.wlan[0].radio.bandName "\"5 GHz\""
+config *.*.wlan[0].radio.channelNumber 0
+config *.*.wlan[0].radio.transmitter.power 20mW
+config *.*.wlan[0].radio.receiver.sensitivity -85dBm
+config *.configurator.config "xml(\"<config><interface hosts='flightController' address='10.13.0.2' netmask='255.255.255.0'/><interface hosts='companionComputer' address='10.13.0.3' netmask='255.255.255.0'/><interface hosts='groundStation' address='10.13.0.4' netmask='255.255.255.0'/><interface hosts='simulator' address='10.13.0.5' netmask='255.255.255.0'/><interface hosts='decoyGateway' address='10.13.0.7' netmask='255.255.255.0'/><interface hosts='honeyDrone[0]' address='10.13.0.100' netmask='255.255.255.0'/><interface hosts='honeyDrone[1]' address='10.13.0.101' netmask='255.255.255.0'/><interface hosts='edgeGateway' address='10.13.0.254' netmask='255.255.255.0'/><interface hosts='attacker' address='10.13.0.200' netmask='255.255.255.0'/><autoroute metric='hopCount'/></config>\")"
+config *.flightController.mobility.typename CircleMobility
+config *.flightController.mobility.cx 400m
+config *.flightController.mobility.cy 250m
+config *.flightController.mobility.r 80m
+config *.flightController.mobility.speed 10mps
+config *.companionComputer.mobility.typename CircleMobility
+config *.companionComputer.mobility.cx 400m
+config *.companionComputer.mobility.cy 250m
+config *.companionComputer.mobility.r 80m
+config *.companionComputer.mobility.speed 10mps
+config *.companionComputer.mobility.startAngle 180deg
+config *.groundStation.mobility.typename StationaryMobility
+config *.groundStation.mobility.initialX 400m
+config *.groundStation.mobility.initialY 550m
+config *.groundStation.mobility.initialZ 0m
+config *.simulator.mobility.typename StationaryMobility
+config *.simulator.mobility.initialX 500m
+config *.simulator.mobility.initialY 300m
+config *.simulator.mobility.initialZ 0m
+config *.decoyGateway.mobility.typename StationaryMobility
+config *.decoyGateway.mobility.initialX 200m
+config *.decoyGateway.mobility.initialY 400m
+config *.decoyGateway.mobility.initialZ 0m
+config *.honeyDrone[*].mobility.typename CircleMobility
+config *.honeyDrone[*].mobility.cx 500m
+config *.honeyDrone[*].mobility.cy 300m
+config *.honeyDrone[*].mobility.r 60m
+config *.honeyDrone[*].mobility.speed 8mps
+config *.edgeGateway.mobility.typename StationaryMobility
+config *.edgeGateway.mobility.initialX 750m
+config *.edgeGateway.mobility.initialY 250m
+config *.edgeGateway.mobility.initialZ 0m
+config *.attacker.mobility.typename StationaryMobility
+config *.attacker.mobility.initialX 750m
+config *.attacker.mobility.initialY 450m
+config *.attacker.mobility.initialZ 0m
+config *.flightController.numApps 1
+config *.flightController.app[0].typename UdpBasicApp
+config *.flightController.app[0].destAddresses "\"10.13.0.4\""
+config *.flightController.app[0].destPort 14550
+config *.flightController.app[0].localPort 14551
+config *.flightController.app[0].messageLength 50B
+config *.flightController.app[0].sendInterval 1s
+config *.flightController.app[0].startTime 1s
+config *.companionComputer.numApps 1
+config *.companionComputer.app[0].typename UdpBasicApp
+config *.companionComputer.app[0].destAddresses "\"10.13.0.4\""
+config *.companionComputer.app[0].destPort 14550
+config *.companionComputer.app[0].localPort 14550
+config *.companionComputer.app[0].messageLength 76B
+config *.companionComputer.app[0].sendInterval 0.5s
+config *.companionComputer.app[0].startTime 1.5s
+config *.groundStation.numApps 1
+config *.groundStation.app[0].typename UdpSink
+config *.groundStation.app[0].localPort 14550
+config *.simulator.numApps 1
+config *.simulator.app[0].typename UdpBasicApp
+config *.simulator.app[0].destAddresses "\"10.13.0.2\""
+config *.simulator.app[0].destPort 14551
+config *.simulator.app[0].localPort 5760
+config *.simulator.app[0].messageLength 50B
+config *.simulator.app[0].sendInterval 1s
+config *.simulator.app[0].startTime 1s
+config *.decoyGateway.numApps 1
+config *.decoyGateway.app[0].typename UdpSink
+config *.decoyGateway.app[0].localPort 14550
+config *.honeyDrone[*].numApps 1
+config *.honeyDrone[*].app[0].typename UdpBasicApp
+config *.honeyDrone[*].app[0].destAddresses "\"10.13.0.200\""
+config *.honeyDrone[*].app[0].destPort 14550
+config *.honeyDrone[*].app[0].localPort 14550
+config *.honeyDrone[*].app[0].messageLength 50B
+config *.honeyDrone[*].app[0].sendInterval 1s
+config *.honeyDrone[*].app[0].startTime 2s
+config *.edgeGateway.numApps 1
+config *.edgeGateway.app[0].typename UdpSink
+config *.edgeGateway.app[0].localPort 14550
+
+vector 0 UasMtdTestbed.flightController.wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 1 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 2 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 3 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 4 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 5 UasMtdTestbed.flightController.udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 6 UasMtdTestbed.flightController.udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 7 UasMtdTestbed.flightController.udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 8 UasMtdTestbed.companionComputer.wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 9 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 10 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 11 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 12 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 13 UasMtdTestbed.companionComputer.udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 14 UasMtdTestbed.companionComputer.udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 15 UasMtdTestbed.companionComputer.udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 16 UasMtdTestbed.groundStation.wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 17 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 18 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 19 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 20 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 21 UasMtdTestbed.groundStation.udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 22 UasMtdTestbed.groundStation.udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 23 UasMtdTestbed.groundStation.udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 24 UasMtdTestbed.simulator.wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 25 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 26 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 27 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 28 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 29 UasMtdTestbed.simulator.udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 30 UasMtdTestbed.simulator.udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 31 UasMtdTestbed.simulator.udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 32 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 33 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 34 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 35 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 36 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 37 UasMtdTestbed.decoyGateway.udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 38 UasMtdTestbed.decoyGateway.udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 39 UasMtdTestbed.decoyGateway.udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 40 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 41 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 42 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 43 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 44 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 45 UasMtdTestbed.honeyDrone[0].udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 46 UasMtdTestbed.honeyDrone[0].udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 47 UasMtdTestbed.honeyDrone[0].udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 48 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 49 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 50 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 51 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 52 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 53 UasMtdTestbed.honeyDrone[1].udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 54 UasMtdTestbed.honeyDrone[1].udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 55 UasMtdTestbed.honeyDrone[1].udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 56 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 57 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 58 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 59 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 60 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 61 UasMtdTestbed.edgeGateway.udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 62 UasMtdTestbed.edgeGateway.udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 63 UasMtdTestbed.edgeGateway.udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 64 UasMtdTestbed.attacker.wlan[0].mac.dcf frameSequenceActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(frameSequenceStarted)-count(frameSequenceFinished))
+attr title "frame sequence active"
+vector 65 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + count(packetPushStarted) - count(packetPulled) - count(packetRemoved) - count(packetDropped)))"
+attr title "queue length"
+attr unit pk
+vector 66 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(atomic(constant0(packetPushEnded) + sum(packetLength(packetPushStarted)) - sum(packetLength(packetPulled)) - sum(packetLength(packetRemoved)) - sum(packetLength(packetDropped))))"
+attr title "queue bit length"
+attr unit b
+vector 67 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source "warmup(count(packetEnqueued) - count(packetDequeued))"
+attr title "queue length"
+vector 68 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.contention backoffActive:vector ETV
+attr autoWarmupFilter false
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source warmup(count(backoffStarted)-count(backoffStopped))
+attr title "backoff active"
+vector 69 UasMtdTestbed.attacker.udp passedUpPk:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetSentToUpper
+attr title "packets passed up, count"
+vector 70 UasMtdTestbed.attacker.udp droppedPkWrongPort:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsNoPortFound(packetDropped)
+attr title "packets dropped (wrong port), count"
+vector 71 UasMtdTestbed.attacker.udp droppedPkBadChecksum:vector(count) ETV
+attr interpolationmode none
+attr recordingmode vector(count)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packets dropped (checksum error), count"
+vector 72 UasMtdTestbed.flightController.wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 73 UasMtdTestbed.flightController.wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 74 UasMtdTestbed.companionComputer.wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 75 UasMtdTestbed.companionComputer.wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 76 UasMtdTestbed.groundStation.wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 77 UasMtdTestbed.groundStation.wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 78 UasMtdTestbed.simulator.wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 79 UasMtdTestbed.simulator.wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 80 UasMtdTestbed.decoyGateway.wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 81 UasMtdTestbed.decoyGateway.wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 82 UasMtdTestbed.honeyDrone[0].wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 83 UasMtdTestbed.honeyDrone[0].wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 84 UasMtdTestbed.honeyDrone[1].wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 85 UasMtdTestbed.honeyDrone[1].wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 86 UasMtdTestbed.edgeGateway.wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 87 UasMtdTestbed.edgeGateway.wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 88 UasMtdTestbed.attacker.wlan[0].radio radioMode:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioModeChanged
+attr title "Radio mode"
+vector 89 UasMtdTestbed.attacker.wlan[0].radio radioChannel:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source radioChannelChanged
+attr title "Radio channel"
+vector 90 UasMtdTestbed.flightController.wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 91 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 92 UasMtdTestbed.companionComputer.wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 93 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 94 UasMtdTestbed.groundStation.wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 95 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 96 UasMtdTestbed.simulator.wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 97 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 98 UasMtdTestbed.decoyGateway.wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 99 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 100 UasMtdTestbed.honeyDrone[0].wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 101 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 102 UasMtdTestbed.honeyDrone[1].wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 103 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 104 UasMtdTestbed.edgeGateway.wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 105 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 106 UasMtdTestbed.attacker.wlan[0].radio receptionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source receptionStateChanged
+attr title "Radio reception state"
+vector 107 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.contention stateChanged:vector ETV
+attr enum IDLE,DEFER,IFS_AND_BACKOFF
+attr interpolationmode none
+attr recordingmode vector
+attr title "contention state changed"
+attr type enum
+vector 108 UasMtdTestbed.flightController.wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 109 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 110 UasMtdTestbed.groundStation.wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 111 UasMtdTestbed.simulator.wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 112 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 113 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 114 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 115 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 116 UasMtdTestbed.attacker.wlan[0].mac.dcf.recoveryProcedure contentionWindowChanged:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr title "contention window"
+vector 117 UasMtdTestbed.flightController.app[0] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 118 UasMtdTestbed.simulator.app[0] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 119 UasMtdTestbed.flightController.udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 120 UasMtdTestbed.simulator.udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 121 UasMtdTestbed.flightController.ipv4.arp arpRequestSent:vector(packetBytes) ETV
+attr recordingmode vector(packetBytes)
+attr source arpRequestSent
+attr title "ARP request sent, packetBytes"
+vector 122 UasMtdTestbed.simulator.ipv4.arp arpRequestSent:vector(packetBytes) ETV
+attr recordingmode vector(packetBytes)
+attr source arpRequestSent
+attr title "ARP request sent, packetBytes"
+vector 123 UasMtdTestbed.flightController.wlan[0].mac packetReceivedFromUpper:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from upper layer, packetBytes"
+vector 124 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source packetLength(packetPushStarted)
+attr title "incoming packet lengths"
+attr unit b
+vector 125 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPushStarted)
+attr title "incoming datarate"
+attr unit bps
+vector 126 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr title "backoff periods"
+vector 127 UasMtdTestbed.simulator.wlan[0].mac packetReceivedFromUpper:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from upper layer, packetBytes"
+vector 128 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source packetLength(packetPushStarted)
+attr title "incoming packet lengths"
+attr unit b
+vector 129 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPushStarted)
+attr title "incoming datarate"
+attr unit bps
+vector 130 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr title "backoff periods"
+vector 131 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source queueingTime(packetPulled)
+attr title "queueing times"
+attr unit s
+vector 132 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source packetLength(packetPulled)
+attr title "outgoing packet lengths"
+attr unit b
+vector 133 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPulled)
+attr title "outgoing datarate"
+attr unit bps
+vector 134 UasMtdTestbed.flightController.wlan[0].mac.dcf datarateSelected:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr title "datarates selected"
+vector 135 UasMtdTestbed.flightController.wlan[0].mac packetSentToLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent to lower layer, packetBytes"
+vector 136 UasMtdTestbed.flightController.wlan[0].radio transmissionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source transmissionStateChanged
+attr title "Radio transmission state"
+vector 137 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source queueingTime(packetPulled)
+attr title "queueing times"
+attr unit s
+vector 138 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source packetLength(packetPulled)
+attr title "outgoing packet lengths"
+attr unit b
+vector 139 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPulled)
+attr title "outgoing datarate"
+attr unit bps
+vector 140 UasMtdTestbed.simulator.wlan[0].mac.dcf datarateSelected:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr title "datarates selected"
+vector 141 UasMtdTestbed.simulator.wlan[0].mac packetSentToLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent to lower layer, packetBytes"
+vector 142 UasMtdTestbed.simulator.wlan[0].radio transmissionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source transmissionStateChanged
+attr title "Radio transmission state"
+vector 143 UasMtdTestbed.flightController.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent, packetBytes"
+vector 144 UasMtdTestbed.flightController.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Multicast(packetSentToPeer)
+attr title "packets sent: multicast, packetBytes"
+vector 145 UasMtdTestbed.flightController.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Broadcast(packetSentToPeer)
+attr title "packets sent: broadcast , packetBytes"
+vector 146 UasMtdTestbed.flightController.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211NotRetry(packetSentToPeer)
+attr title "packets sent: without retry, packetBytes"
+vector 147 UasMtdTestbed.flightController.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source queueingTime(packetDequeued)
+attr title "queueing times"
+vector 148 UasMtdTestbed.simulator.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent, packetBytes"
+vector 149 UasMtdTestbed.simulator.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Multicast(packetSentToPeer)
+attr title "packets sent: multicast, packetBytes"
+vector 150 UasMtdTestbed.simulator.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Broadcast(packetSentToPeer)
+attr title "packets sent: broadcast , packetBytes"
+vector 151 UasMtdTestbed.simulator.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211NotRetry(packetSentToPeer)
+attr title "packets sent: without retry, packetBytes"
+vector 152 UasMtdTestbed.simulator.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source queueingTime(packetDequeued)
+attr title "queueing times"
+vector 153 UasMtdTestbed.companionComputer.wlan[0].mac packetReceivedFromLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from lower layer, packetBytes"
+vector 154 UasMtdTestbed.companionComputer.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received, packetBytes"
+vector 155 UasMtdTestbed.companionComputer.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Multicast(packetReceivedFromPeer)
+attr title "packets received: multicast, packetBytes"
+vector 156 UasMtdTestbed.companionComputer.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Broadcast(packetReceivedFromPeer)
+attr title "packets received: broadcast, packetBytes"
+vector 157 UasMtdTestbed.companionComputer.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211NotRetry(packetReceivedFromPeer)
+attr title "packets received: without retry, packetBytes"
+vector 158 UasMtdTestbed.companionComputer.wlan[0].mac packetSentToUpper:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent to upper layer, packetBytes"
+vector 159 UasMtdTestbed.honeyDrone[0].wlan[0].mac packetReceivedFromLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from lower layer, packetBytes"
+vector 160 UasMtdTestbed.honeyDrone[0].wlan[0].mac packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 161 UasMtdTestbed.honeyDrone[0].wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packet drops: incorrectly received, packetBytes"
+vector 162 UasMtdTestbed.honeyDrone[1].wlan[0].mac packetReceivedFromLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from lower layer, packetBytes"
+vector 163 UasMtdTestbed.honeyDrone[1].wlan[0].mac packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 164 UasMtdTestbed.honeyDrone[1].wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packet drops: incorrectly received, packetBytes"
+vector 165 UasMtdTestbed.decoyGateway.wlan[0].mac packetReceivedFromLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from lower layer, packetBytes"
+vector 166 UasMtdTestbed.decoyGateway.wlan[0].mac packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 167 UasMtdTestbed.decoyGateway.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packet drops: incorrectly received, packetBytes"
+vector 168 UasMtdTestbed.edgeGateway.wlan[0].mac packetReceivedFromLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from lower layer, packetBytes"
+vector 169 UasMtdTestbed.edgeGateway.wlan[0].mac packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 170 UasMtdTestbed.edgeGateway.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packet drops: incorrectly received, packetBytes"
+vector 171 UasMtdTestbed.groundStation.wlan[0].mac packetReceivedFromLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from lower layer, packetBytes"
+vector 172 UasMtdTestbed.groundStation.wlan[0].mac packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 173 UasMtdTestbed.groundStation.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packet drops: incorrectly received, packetBytes"
+vector 174 UasMtdTestbed.attacker.wlan[0].mac packetReceivedFromLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from lower layer, packetBytes"
+vector 175 UasMtdTestbed.attacker.wlan[0].mac packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 176 UasMtdTestbed.attacker.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsIncorrectlyReceived(packetDropped)
+attr title "packet drops: incorrectly received, packetBytes"
+vector 177 UasMtdTestbed.companionComputer.app[0] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 178 UasMtdTestbed.companionComputer.udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 179 UasMtdTestbed.companionComputer.ipv4.arp arpRequestSent:vector(packetBytes) ETV
+attr recordingmode vector(packetBytes)
+attr source arpRequestSent
+attr title "ARP request sent, packetBytes"
+vector 180 UasMtdTestbed.companionComputer.wlan[0].mac packetReceivedFromUpper:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from upper layer, packetBytes"
+vector 181 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source packetLength(packetPushStarted)
+attr title "incoming packet lengths"
+attr unit b
+vector 182 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPushStarted)
+attr title "incoming datarate"
+attr unit bps
+vector 183 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr title "backoff periods"
+vector 184 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source queueingTime(packetPulled)
+attr title "queueing times"
+attr unit s
+vector 185 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source packetLength(packetPulled)
+attr title "outgoing packet lengths"
+attr unit b
+vector 186 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPulled)
+attr title "outgoing datarate"
+attr unit bps
+vector 187 UasMtdTestbed.companionComputer.wlan[0].mac.dcf datarateSelected:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr title "datarates selected"
+vector 188 UasMtdTestbed.companionComputer.wlan[0].mac packetSentToLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent to lower layer, packetBytes"
+vector 189 UasMtdTestbed.companionComputer.wlan[0].radio transmissionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source transmissionStateChanged
+attr title "Radio transmission state"
+vector 190 UasMtdTestbed.companionComputer.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent, packetBytes"
+vector 191 UasMtdTestbed.companionComputer.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Multicast(packetSentToPeer)
+attr title "packets sent: multicast, packetBytes"
+vector 192 UasMtdTestbed.companionComputer.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Broadcast(packetSentToPeer)
+attr title "packets sent: broadcast , packetBytes"
+vector 193 UasMtdTestbed.companionComputer.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211NotRetry(packetSentToPeer)
+attr title "packets sent: without retry, packetBytes"
+vector 194 UasMtdTestbed.companionComputer.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source queueingTime(packetDequeued)
+attr title "queueing times"
+vector 195 UasMtdTestbed.flightController.wlan[0].mac packetReceivedFromLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from lower layer, packetBytes"
+vector 196 UasMtdTestbed.flightController.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received, packetBytes"
+vector 197 UasMtdTestbed.flightController.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Multicast(packetReceivedFromPeer)
+attr title "packets received: multicast, packetBytes"
+vector 198 UasMtdTestbed.flightController.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Broadcast(packetReceivedFromPeer)
+attr title "packets received: broadcast, packetBytes"
+vector 199 UasMtdTestbed.flightController.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211NotRetry(packetReceivedFromPeer)
+attr title "packets received: without retry, packetBytes"
+vector 200 UasMtdTestbed.flightController.wlan[0].mac packetSentToUpper:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent to upper layer, packetBytes"
+vector 201 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received, packetBytes"
+vector 202 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Multicast(packetReceivedFromPeer)
+attr title "packets received: multicast, packetBytes"
+vector 203 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Broadcast(packetReceivedFromPeer)
+attr title "packets received: broadcast, packetBytes"
+vector 204 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211NotRetry(packetReceivedFromPeer)
+attr title "packets received: without retry, packetBytes"
+vector 205 UasMtdTestbed.honeyDrone[0].wlan[0].mac packetSentToUpper:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent to upper layer, packetBytes"
+vector 206 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received, packetBytes"
+vector 207 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Multicast(packetReceivedFromPeer)
+attr title "packets received: multicast, packetBytes"
+vector 208 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Broadcast(packetReceivedFromPeer)
+attr title "packets received: broadcast, packetBytes"
+vector 209 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211NotRetry(packetReceivedFromPeer)
+attr title "packets received: without retry, packetBytes"
+vector 210 UasMtdTestbed.honeyDrone[1].wlan[0].mac packetSentToUpper:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent to upper layer, packetBytes"
+vector 211 UasMtdTestbed.simulator.wlan[0].mac packetReceivedFromLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from lower layer, packetBytes"
+vector 212 UasMtdTestbed.simulator.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received, packetBytes"
+vector 213 UasMtdTestbed.simulator.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Multicast(packetReceivedFromPeer)
+attr title "packets received: multicast, packetBytes"
+vector 214 UasMtdTestbed.simulator.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Broadcast(packetReceivedFromPeer)
+attr title "packets received: broadcast, packetBytes"
+vector 215 UasMtdTestbed.simulator.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211NotRetry(packetReceivedFromPeer)
+attr title "packets received: without retry, packetBytes"
+vector 216 UasMtdTestbed.simulator.wlan[0].mac packetSentToUpper:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent to upper layer, packetBytes"
+vector 217 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received, packetBytes"
+vector 218 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Multicast(packetReceivedFromPeer)
+attr title "packets received: multicast, packetBytes"
+vector 219 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Broadcast(packetReceivedFromPeer)
+attr title "packets received: broadcast, packetBytes"
+vector 220 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211NotRetry(packetReceivedFromPeer)
+attr title "packets received: without retry, packetBytes"
+vector 221 UasMtdTestbed.decoyGateway.wlan[0].mac packetSentToUpper:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent to upper layer, packetBytes"
+vector 222 UasMtdTestbed.groundStation.wlan[0].mac.dcf packetReceivedFromPeer:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received, packetBytes"
+vector 223 UasMtdTestbed.groundStation.wlan[0].mac.dcf packetReceivedFromPeerMulticast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Multicast(packetReceivedFromPeer)
+attr title "packets received: multicast, packetBytes"
+vector 224 UasMtdTestbed.groundStation.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Broadcast(packetReceivedFromPeer)
+attr title "packets received: broadcast, packetBytes"
+vector 225 UasMtdTestbed.groundStation.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211NotRetry(packetReceivedFromPeer)
+attr title "packets received: without retry, packetBytes"
+vector 226 UasMtdTestbed.groundStation.wlan[0].mac packetSentToUpper:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent to upper layer, packetBytes"
+vector 227 UasMtdTestbed.groundStation.ipv4.arp arpReplySent:vector(packetBytes) ETV
+attr recordingmode vector(packetBytes)
+attr source arpReplySent
+attr title "ARP replies sent, packetBytes"
+vector 228 UasMtdTestbed.groundStation.wlan[0].mac packetReceivedFromUpper:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from upper layer, packetBytes"
+vector 229 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source packetLength(packetPushStarted)
+attr title "incoming packet lengths"
+attr unit b
+vector 230 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPushStarted)
+attr title "incoming datarate"
+attr unit bps
+vector 231 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr title "backoff periods"
+vector 232 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source queueingTime(packetPulled)
+attr title "queueing times"
+attr unit s
+vector 233 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source packetLength(packetPulled)
+attr title "outgoing packet lengths"
+attr unit b
+vector 234 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPulled)
+attr title "outgoing datarate"
+attr unit bps
+vector 235 UasMtdTestbed.groundStation.wlan[0].mac.dcf datarateSelected:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr title "datarates selected"
+vector 236 UasMtdTestbed.groundStation.wlan[0].mac packetSentToLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent to lower layer, packetBytes"
+vector 237 UasMtdTestbed.groundStation.wlan[0].radio transmissionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source transmissionStateChanged
+attr title "Radio transmission state"
+vector 238 UasMtdTestbed.groundStation.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent, packetBytes"
+vector 239 UasMtdTestbed.groundStation.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Unicast(packetSentToPeer)
+attr title "packets sent: unicast, packetBytes"
+vector 240 UasMtdTestbed.groundStation.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211NotRetry(packetSentToPeer)
+attr title "packets sent: without retry, packetBytes"
+vector 241 UasMtdTestbed.groundStation.wlan[0].mac.rx nav:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source navChanged
+attr title "network allocation vector"
+vector 242 UasMtdTestbed.decoyGateway.wlan[0].mac.rx nav:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source navChanged
+attr title "network allocation vector"
+vector 243 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 244 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsNotAddressedToUs(packetDropped)
+attr title "packet drops: not addressed to us, packetBytes"
+vector 245 UasMtdTestbed.decoyGateway.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsNotAddressedToUs(packetDropped)
+attr title "packet drops: not addressed to us, packetBytes"
+vector 246 UasMtdTestbed.simulator.wlan[0].mac.rx nav:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source navChanged
+attr title "network allocation vector"
+vector 247 UasMtdTestbed.simulator.wlan[0].mac.dcf packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 248 UasMtdTestbed.simulator.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsNotAddressedToUs(packetDropped)
+attr title "packet drops: not addressed to us, packetBytes"
+vector 249 UasMtdTestbed.simulator.wlan[0].mac packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 250 UasMtdTestbed.simulator.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsNotAddressedToUs(packetDropped)
+attr title "packet drops: not addressed to us, packetBytes"
+vector 251 UasMtdTestbed.honeyDrone[0].wlan[0].mac.rx nav:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source navChanged
+attr title "network allocation vector"
+vector 252 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 253 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsNotAddressedToUs(packetDropped)
+attr title "packet drops: not addressed to us, packetBytes"
+vector 254 UasMtdTestbed.honeyDrone[0].wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsNotAddressedToUs(packetDropped)
+attr title "packet drops: not addressed to us, packetBytes"
+vector 255 UasMtdTestbed.companionComputer.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Unicast(packetReceivedFromPeer)
+attr title "packets received: unicast, packetBytes"
+vector 256 UasMtdTestbed.honeyDrone[1].wlan[0].mac.rx nav:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source navChanged
+attr title "network allocation vector"
+vector 257 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 258 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsNotAddressedToUs(packetDropped)
+attr title "packet drops: not addressed to us, packetBytes"
+vector 259 UasMtdTestbed.honeyDrone[1].wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsNotAddressedToUs(packetDropped)
+attr title "packet drops: not addressed to us, packetBytes"
+vector 260 UasMtdTestbed.flightController.wlan[0].mac.rx nav:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source navChanged
+attr title "network allocation vector"
+vector 261 UasMtdTestbed.flightController.wlan[0].mac.dcf packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 262 UasMtdTestbed.flightController.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsNotAddressedToUs(packetDropped)
+attr title "packet drops: not addressed to us, packetBytes"
+vector 263 UasMtdTestbed.flightController.wlan[0].mac packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 264 UasMtdTestbed.flightController.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsNotAddressedToUs(packetDropped)
+attr title "packet drops: not addressed to us, packetBytes"
+vector 265 UasMtdTestbed.attacker.wlan[0].mac.rx nav:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source navChanged
+attr title "network allocation vector"
+vector 266 UasMtdTestbed.attacker.wlan[0].mac.dcf packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 267 UasMtdTestbed.attacker.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsNotAddressedToUs(packetDropped)
+attr title "packet drops: not addressed to us, packetBytes"
+vector 268 UasMtdTestbed.attacker.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsNotAddressedToUs(packetDropped)
+attr title "packet drops: not addressed to us, packetBytes"
+vector 269 UasMtdTestbed.companionComputer.wlan[0].mac.dcf packetSentToPeerUnicast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Unicast(packetSentToPeer)
+attr title "packets sent: unicast, packetBytes"
+vector 270 UasMtdTestbed.groundStation.wlan[0].mac.dcf packetReceivedFromPeerUnicast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Unicast(packetReceivedFromPeer)
+attr title "packets received: unicast, packetBytes"
+vector 271 UasMtdTestbed.groundStation.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source queueingTime(packetDequeued)
+attr title "queueing times"
+vector 272 UasMtdTestbed.companionComputer.wlan[0].mac.rx nav:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source navChanged
+attr title "network allocation vector"
+vector 273 UasMtdTestbed.groundStation.udp packetReceived:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetReceived
+attr title "packets received, packetBytes"
+vector 274 UasMtdTestbed.groundStation.app[0] packetReceived:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetReceived
+attr title "packets received, packetBytes"
+vector 275 UasMtdTestbed.groundStation.app[0] throughput:vector ETV
+attr recordingmode vector
+attr source throughput(packetReceived)
+attr title throughput
+attr unit bps
+vector 276 UasMtdTestbed.groundStation.app[0] endToEndDelay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source dataAge(packetReceived)
+attr title "end-to-end delay"
+attr unit s
+vector 277 UasMtdTestbed.groundStation.app[0] rcvdPkSeqNo:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source appPkSeqNo(packetReceived)
+attr title "received packet sequence number"
+vector 278 UasMtdTestbed.honeyDrone[0].app[0] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 279 UasMtdTestbed.honeyDrone[1].app[0] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 280 UasMtdTestbed.honeyDrone[0].udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 281 UasMtdTestbed.honeyDrone[1].udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 282 UasMtdTestbed.honeyDrone[0].ipv4.arp arpRequestSent:vector(packetBytes) ETV
+attr recordingmode vector(packetBytes)
+attr source arpRequestSent
+attr title "ARP request sent, packetBytes"
+vector 283 UasMtdTestbed.honeyDrone[1].ipv4.arp arpRequestSent:vector(packetBytes) ETV
+attr recordingmode vector(packetBytes)
+attr source arpRequestSent
+attr title "ARP request sent, packetBytes"
+vector 284 UasMtdTestbed.honeyDrone[0].wlan[0].mac packetReceivedFromUpper:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from upper layer, packetBytes"
+vector 285 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source packetLength(packetPushStarted)
+attr title "incoming packet lengths"
+attr unit b
+vector 286 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPushStarted)
+attr title "incoming datarate"
+attr unit bps
+vector 287 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr title "backoff periods"
+vector 288 UasMtdTestbed.honeyDrone[1].wlan[0].mac packetReceivedFromUpper:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from upper layer, packetBytes"
+vector 289 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source packetLength(packetPushStarted)
+attr title "incoming packet lengths"
+attr unit b
+vector 290 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPushStarted)
+attr title "incoming datarate"
+attr unit bps
+vector 291 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr title "backoff periods"
+vector 292 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source queueingTime(packetPulled)
+attr title "queueing times"
+attr unit s
+vector 293 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source packetLength(packetPulled)
+attr title "outgoing packet lengths"
+attr unit b
+vector 294 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPulled)
+attr title "outgoing datarate"
+attr unit bps
+vector 295 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf datarateSelected:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr title "datarates selected"
+vector 296 UasMtdTestbed.honeyDrone[0].wlan[0].mac packetSentToLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent to lower layer, packetBytes"
+vector 297 UasMtdTestbed.honeyDrone[0].wlan[0].radio transmissionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source transmissionStateChanged
+attr title "Radio transmission state"
+vector 298 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source queueingTime(packetPulled)
+attr title "queueing times"
+attr unit s
+vector 299 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source packetLength(packetPulled)
+attr title "outgoing packet lengths"
+attr unit b
+vector 300 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPulled)
+attr title "outgoing datarate"
+attr unit bps
+vector 301 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf datarateSelected:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr title "datarates selected"
+vector 302 UasMtdTestbed.honeyDrone[1].wlan[0].mac packetSentToLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent to lower layer, packetBytes"
+vector 303 UasMtdTestbed.honeyDrone[1].wlan[0].radio transmissionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source transmissionStateChanged
+attr title "Radio transmission state"
+vector 304 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf packetSentToPeer:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent, packetBytes"
+vector 305 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Multicast(packetSentToPeer)
+attr title "packets sent: multicast, packetBytes"
+vector 306 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Broadcast(packetSentToPeer)
+attr title "packets sent: broadcast , packetBytes"
+vector 307 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211NotRetry(packetSentToPeer)
+attr title "packets sent: without retry, packetBytes"
+vector 308 UasMtdTestbed.honeyDrone[0].wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source queueingTime(packetDequeued)
+attr title "queueing times"
+vector 309 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf packetSentToPeer:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent, packetBytes"
+vector 310 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Multicast(packetSentToPeer)
+attr title "packets sent: multicast, packetBytes"
+vector 311 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Broadcast(packetSentToPeer)
+attr title "packets sent: broadcast , packetBytes"
+vector 312 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211NotRetry(packetSentToPeer)
+attr title "packets sent: without retry, packetBytes"
+vector 313 UasMtdTestbed.honeyDrone[1].wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source queueingTime(packetDequeued)
+attr title "queueing times"
+vector 314 UasMtdTestbed.companionComputer.wlan[0].mac.dcf packetSentToPeerWithRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Retry(packetSentToPeer)
+attr title "packets sent: with retry, packetBytes"
+vector 315 UasMtdTestbed.groundStation.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Retry(packetReceivedFromPeer)
+attr title "packets received: with retry, packetBytes"
+vector 316 UasMtdTestbed.flightController.ipv4.ip packetDropAddressResolutionFailed:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsAddressResolutionFailed(packetDropped)
+attr title "packet drop: address resolution failed, packetBytes"
+vector 317 UasMtdTestbed.simulator.ipv4.ip packetDropAddressResolutionFailed:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsAddressResolutionFailed(packetDropped)
+attr title "packet drop: address resolution failed, packetBytes"
+vector 318 UasMtdTestbed.honeyDrone[0].ipv4.ip packetDropAddressResolutionFailed:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsAddressResolutionFailed(packetDropped)
+attr title "packet drop: address resolution failed, packetBytes"
+vector 319 UasMtdTestbed.honeyDrone[1].ipv4.ip packetDropAddressResolutionFailed:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsAddressResolutionFailed(packetDropped)
+attr title "packet drop: address resolution failed, packetBytes"
+vector 320 UasMtdTestbed.attacker.app[0] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 321 UasMtdTestbed.attacker.udp packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 322 UasMtdTestbed.attacker.ipv4.arp arpRequestSent:vector(packetBytes) ETV
+attr recordingmode vector(packetBytes)
+attr source arpRequestSent
+attr title "ARP request sent, packetBytes"
+vector 323 UasMtdTestbed.attacker.wlan[0].mac packetReceivedFromUpper:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets received from upper layer, packetBytes"
+vector 324 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source packetLength(packetPushStarted)
+attr title "incoming packet lengths"
+attr unit b
+vector 325 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPushStarted)
+attr title "incoming datarate"
+attr unit bps
+vector 326 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.contention backoffPeriodGenerated:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr title "backoff periods"
+vector 327 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source queueingTime(packetPulled)
+attr title "queueing times"
+attr unit s
+vector 328 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source packetLength(packetPulled)
+attr title "outgoing packet lengths"
+attr unit b
+vector 329 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPulled)
+attr title "outgoing datarate"
+attr unit bps
+vector 330 UasMtdTestbed.attacker.wlan[0].mac.dcf datarateSelected:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr title "datarates selected"
+vector 331 UasMtdTestbed.attacker.wlan[0].mac packetSentToLower:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent to lower layer, packetBytes"
+vector 332 UasMtdTestbed.attacker.wlan[0].radio transmissionState:vector ETV
+attr interpolationmode sample-hold
+attr recordingmode vector
+attr source transmissionStateChanged
+attr title "Radio transmission state"
+vector 333 UasMtdTestbed.attacker.wlan[0].mac.dcf packetSentToPeer:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr title "packets sent, packetBytes"
+vector 334 UasMtdTestbed.attacker.wlan[0].mac.dcf packetSentToPeerMulticast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Multicast(packetSentToPeer)
+attr title "packets sent: multicast, packetBytes"
+vector 335 UasMtdTestbed.attacker.wlan[0].mac.dcf packetSentToPeerBroadcast:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211Broadcast(packetSentToPeer)
+attr title "packets sent: broadcast , packetBytes"
+vector 336 UasMtdTestbed.attacker.wlan[0].mac.dcf packetSentToPeerWithoutRetry:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source ieee80211NotRetry(packetSentToPeer)
+attr title "packets sent: without retry, packetBytes"
+vector 337 UasMtdTestbed.attacker.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source queueingTime(packetDequeued)
+attr title "queueing times"
+vector 338 UasMtdTestbed.edgeGateway.wlan[0].mac.rx nav:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source navChanged
+attr title "network allocation vector"
+vector 339 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 340 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf packetDropNotAddressedToUs:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsNotAddressedToUs(packetDropped)
+attr title "packet drops: not addressed to us, packetBytes"
+vector 341 UasMtdTestbed.edgeGateway.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsNotAddressedToUs(packetDropped)
+attr title "packet drops: not addressed to us, packetBytes"
+vector 342 UasMtdTestbed.companionComputer.wlan[0].mac.dcf packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 343 UasMtdTestbed.companionComputer.wlan[0].mac.dcf packetDropRetryLimitReached:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsRetryLimitReached(packetDropped)
+attr title "packet drops: retry limit reached, packetBytes"
+vector 344 UasMtdTestbed.companionComputer.wlan[0].mac packetDrop:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropped
+attr title "packet drops, packetBytes"
+vector 345 UasMtdTestbed.companionComputer.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsRetryLimitReached(packetDropped)
+attr title "packet drops: retry limit reached, packetBytes"
+vector 346 UasMtdTestbed.attacker.ipv4.ip packetDropAddressResolutionFailed:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsAddressResolutionFailed(packetDropped)
+attr title "packet drop: address resolution failed, packetBytes"
+vector 347 UasMtdTestbed.companionComputer.ipv4.ip packetDropAddressResolutionFailed:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetDropReasonIsAddressResolutionFailed(packetDropped)
+attr title "packet drop: address resolution failed, packetBytes"
+vector 348 UasMtdTestbed.flightController.app[0] throughput:vector ETV
+attr recordingmode vector
+attr source throughput(packetReceived)
+attr title throughput
+attr unit bps
+vector 349 UasMtdTestbed.companionComputer.app[0] throughput:vector ETV
+attr recordingmode vector
+attr source throughput(packetReceived)
+attr title throughput
+attr unit bps
+vector 350 UasMtdTestbed.simulator.app[0] throughput:vector ETV
+attr recordingmode vector
+attr source throughput(packetReceived)
+attr title throughput
+attr unit bps
+vector 351 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPulled)
+attr title "outgoing datarate"
+attr unit bps
+vector 352 UasMtdTestbed.decoyGateway.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPushStarted)
+attr title "incoming datarate"
+attr unit bps
+vector 353 UasMtdTestbed.decoyGateway.app[0] throughput:vector ETV
+attr recordingmode vector
+attr source throughput(packetReceived)
+attr title throughput
+attr unit bps
+vector 354 UasMtdTestbed.honeyDrone[0].app[0] throughput:vector ETV
+attr recordingmode vector
+attr source throughput(packetReceived)
+attr title throughput
+attr unit bps
+vector 355 UasMtdTestbed.honeyDrone[1].app[0] throughput:vector ETV
+attr recordingmode vector
+attr source throughput(packetReceived)
+attr title throughput
+attr unit bps
+vector 356 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPulled)
+attr title "outgoing datarate"
+attr unit bps
+vector 357 UasMtdTestbed.edgeGateway.wlan[0].mac.dcf.channelAccess.pendingQueue incomingDataRate:vector ETV
+attr interpolationmode linear
+attr recordingmode vector
+attr source throughput(packetPushStarted)
+attr title "incoming datarate"
+attr unit bps
+vector 358 UasMtdTestbed.edgeGateway.app[0] throughput:vector ETV
+attr recordingmode vector
+attr source throughput(packetReceived)
+attr title throughput
+attr unit bps
+vector 359 UasMtdTestbed.attacker.app[0] throughput:vector ETV
+attr recordingmode vector
+attr source throughput(packetReceived)
+attr title throughput
+attr unit bps
+0	94424 13531 0 128292 0 400 801 0 1 400 400
+1	107955 11176 0 128292 0 400 805 0 1 400 400
+2	119131 11976 0 128292 0 400 805 0 512 204800 104857600
+3	131107 13531 0 128292 0 400 801 0 1 400 400
+4	144638 11152 0 128280 0 400 802 0 1 400 400
+5	155790 8 0 0 0 0 1 0 0 0 0
+6	155798 8 0 0 0 0 1 0 0 0 0
+7	155806 8 0 0 0 0 1 0 0 0 0
+8	155814 27211 0 128289 0 400 1445 0 1 722 722
+9	183025 14806 0 128289 0 400 1047 0 1 521 521
+10	197831 17136 0 128289 0 400 1047 0 1120 413280 375710720
+11	214967 20259 0 128289 0 400 1043 0 1 521 521
+12	235226 24271 0 128279 0 400 1448 0 1 723 723
+13	259497 9 0 0 0 0 1 0 0 0 0
+14	259506 9 0 0 0 0 1 0 0 0 0
+15	259515 9 0 0 0 0 1 0 0 0 0
+16	259524 66 0 248 0 1.500617248006 4 0 1 1 1
+17	259590 93 0 185 0 1.500521082658 7 0 1 1 1
+18	259683 95 0 185 0 1.500521082658 7 0 512 512 262144
+19	259778 66 0 248 0 1.500617248006 4 0 1 1 1
+20	259844 66 0 184 0 1.500521082658 4 0 1 1 1
+21	259910 6422 0 52105 0 121.500075156797 228 0 227 25878 3924830
+22	266332 9 0 0 0 0 1 0 0 0 0
+23	266341 9 0 0 0 0 1 0 0 0 0
+24	266350 14332 0 128295 0 400 801 0 1 400 400
+25	280682 11981 0 128295 0 400 805 0 1 400 400
+26	292663 12781 0 128295 0 400 805 0 512 204800 104857600
+27	305444 14332 0 128295 0 400 801 0 1 400 400
+28	319776 11954 0 128281 0 400 802 0 1 400 400
+29	331730 9 0 0 0 0 1 0 0 0 0
+30	331739 9 0 0 0 0 1 0 0 0 0
+31	331748 9 0 0 0 0 1 0 0 0 0
+32	331757 18 0 0 0 0 2 0 0 0 0
+33	331775 45 0 0 0 0 5 0 0 0 0
+34	331820 45 0 0 0 0 5 0 0 0 0
+35	331865 18 0 0 0 0 2 0 0 0 0
+36	331883 18 0 0 0 0 2 0 0 0 0
+37	331901 9 0 0 0 0 1 0 0 0 0
+38	331910 9 0 0 0 0 1 0 0 0 0
+39	331919 9 0 0 0 0 1 0 0 0 0
+40	331928 14306 0 128283 0 400 799 0 1 399 399
+41	346234 11961 0 128283 0 400 803 0 1 399 399
+42	358195 12759 0 128283 0 400 803 0 512 204288 104595456
+43	370954 14306 0 128283 0 400 799 0 1 399 399
+44	385260 11934 0 128277 0 400 800 0 1 399 399
+45	397194 9 0 0 0 0 1 0 0 0 0
+46	397203 9 0 0 0 0 1 0 0 0 0
+47	397212 9 0 0 0 0 1 0 0 0 0
+48	397221 14306 0 128286 0 400 799 0 1 399 399
+49	411527 11961 0 128286 0 400 803 0 1 399 399
+50	423488 12759 0 128286 0 400 803 0 512 204288 104595456
+51	436247 14306 0 128286 0 400 799 0 1 399 399
+52	450553 11934 0 128278 0 400 800 0 1 399 399
+53	462487 9 0 0 0 0 1 0 0 0 0
+54	462496 9 0 0 0 0 1 0 0 0 0
+55	462505 9 0 0 0 0 1 0 0 0 0
+56	462514 18 0 0 0 0 2 0 0 0 0
+57	462532 45 0 0 0 0 5 0 0 0 0
+58	462577 45 0 0 0 0 5 0 0 0 0
+59	462622 18 0 0 0 0 2 0 0 0 0
+60	462640 18 0 0 0 0 2 0 0 0 0
+61	462658 9 0 0 0 0 1 0 0 0 0
+62	462667 9 0 0 0 0 1 0 0 0 0
+63	462676 9 0 0 0 0 1 0 0 0 0
+64	462685 14070 0 128298 0 400 783 0 1 391 391
+65	476755 11773 0 128298 0 400 787 0 1 391 391
+66	488528 12555 0 128298 0 400 787 0 512 200192 102498304
+67	501083 14070 0 128298 0 400 783 0 1 391 391
+68	515153 11746 0 128282 0 400 784 0 1 391 391
+69	526899 9 0 0 0 0 1 0 0 0 0
+70	526908 9 0 0 0 0 1 0 0 0 0
+71	526917 9 0 0 0 0 1 0 0 0 0
+72	526926 14341 0 128293 0 400 802 0 3 2000 5200
+73	541267 9 0 0 0 0 1 0 0 0 0
+74	541276 27362 0 128290 0 400 1448 0 3 3615 9399
+75	568638 9 0 0 0 0 1 0 0 0 0
+76	568647 12209 0 52128 0 121.500119156797 459 0 3 1142 2968
+77	580856 9 0 0 0 0 1 0 0 0 0
+78	580865 14341 0 128296 0 400 802 0 3 2000 5200
+79	595206 9 0 0 0 0 1 0 0 0 0
+80	595215 27 0 0 0 0 3 0 2 2 4
+81	595242 9 0 0 0 0 1 0 0 0 0
+82	595251 14315 0 128284 0 400 800 0 3 1995 5187
+83	609566 9 0 0 0 0 1 0 0 0 0
+84	609575 14315 0 128287 0 400 800 0 3 1995 5187
+85	623890 9 0 0 0 0 1 0 0 0 0
+86	623899 27 0 0 0 0 3 0 2 2 4
+87	623926 9 0 0 0 0 1 0 0 0 0
+88	623935 14079 0 128299 0 400 784 0 3 1955 5083
+89	638014 9 0 0 0 0 1 0 0 0 0
+90	638023 54732 0 128293 0 400 2291 0 3 3373 7411
+91	692755 127618 0 128293 0 400 5788 0 2 1600 3200
+92	820373 47494 0 128290 0 400 2183 0 3 2197 4129
+93	867867 109802 0 128290 0 400 5788 0 2 2894 5786
+94	977669 60251 0 128130 0 399.000051214192 2205 0 3 3669 8309
+95	1037920 121528 0 128130 0 399.000051214192 4448 0 2 4 8
+96	1159448 55021 0 128296 0 400 2303 0 3 3406 7516
+97	1214469 127424 0 128296 0 400 5788 0 2 1600 3200
+98	1341893 61365 0 128131 0 399.000051214978 2247 1 3 4493 10887
+99	1403258 135904 0 128131 0 399.000051214978 4984 0 0 0 0
+100	1539162 57325 0 128284 0 400 2303 0 3 3409 7525
+101	1596487 133218 0 128284 0 400 5786 0 2 1596 3192
+102	1729705 57305 0 128287 0 400 2303 0 3 3409 7525
+103	1787010 133154 0 128287 0 400 5786 0 2 1596 3192
+104	1920164 46854 0 128132 0 399.000051417881 1639 1 3 3277 7793
+105	1967018 118386 0 128132 0 399.000051417881 4164 0 0 0 0
+106	2085404 43791 0 128299 0 400 1810 0 3 2447 5133
+107	2129195 95592 0 128299 0 400 4410 0 2 1564 3128
+108	2224787 11 0 0 0 0 1 31 31 31 961
+109	2224798 6626 0 52011 0 121.000848337998 259 31 1023 22525 8910595
+110	2231424 11 0 0 0 0 1 31 31 31 961
+111	2231435 11 0 0 0 0 1 31 31 31 961
+112	2231446 11 0 0 0 0 1 31 31 31 961
+113	2231457 11 0 0 0 0 1 31 31 31 961
+114	2231468 11 0 0 0 0 1 31 31 31 961
+115	2231479 11 0 0 0 0 1 31 31 31 961
+116	2231490 11 0 0 0 0 1 31 31 31 961
+117	2231501 6767 46 128239 1 400 400 50 50 20000 1000000
+118	2238268 6767 47 128240 1 400 400 50 50 20000 1000000
+119	2245035 6768 53 128255 1 400 400 58 58 23200 1345600
+120	2251803 6768 55 128256 1 400 400 58 58 23200 1345600
+121	2258571 6768 56 128264 1 400 400 28 28 11200 313600
+122	2265339 6768 57 128265 1 400 400 28 28 11200 313600
+123	2272107 6768 60 128274 1 400 400 36 36 14400 518400
+124	2278875 7168 60 128274 1 400 400 512 512 204800 104857600
+125	2286043 72059 60 128274 0.1 400 4000 0 5120 2042880 10459545600
+126	2358102 6638 60 128274 1 400 400 0 31 6046 125908
+127	2364740 6768 61 128275 1 400 400 36 36 14400 518400
+128	2371508 7168 61 128275 1 400 400 512 512 204800 104857600
+129	2378676 72059 61 128275 0.1 400 4000 0 5120 2042880 10459545600
+130	2450735 6646 61 128275 1 400 400 0 31 6217 130353
+131	2457381 6368 64 128292 1 400 400 0 0 0 0
+132	2463749 7168 64 128292 1 400 400 512 512 204800 104857600
+133	2470917 72059 64 128292 0.1 400 4000 0 5120 2042880 10459545600
+134	2542976 9168 64 128292 1 400 400 24000000 24000000 9600000000 2.304e+17
+135	2552144 6768 64 128292 1 400 400 64 64 25600 1638400
+136	2558912 30226 65 128294 1 400 1598 0 2 1599 2399
+137	2589138 6368 67 128295 1 400 400 0 0 0 0
+138	2595506 7168 67 128295 1 400 400 512 512 204800 104857600
+139	2602674 72059 67 128295 0.1 400 4000 0 5120 2042880 10459545600
+140	2674733 9168 67 128295 1 400 400 24000000 24000000 9600000000 2.304e+17
+141	2683901 6768 67 128295 1 400 400 64 64 25600 1638400
+142	2690669 30226 68 128297 1 400 1598 0 2 1599 2399
+143	2720895 9144 86 128076 1.00005 399.00005 399 64 64 25536 1634304
+144	2730039 9144 86 128076 1.00005 399.00005 399 64 64 25536 1634304
+145	2739183 9144 86 128076 1.00005 399.00005 399 64 64 25536 1634304
+146	2748327 9144 86 128076 1.00005 399.00005 399 64 64 25536 1634304
+147	2757471 10341 86 128076 1.00005 399.00005 399 5e-05 5e-05 0.01995 9.9749999999999e-07
+148	2767812 9144 87 128077 1.00005 399.00005 399 64 64 25536 1634304
+149	2776956 9144 87 128077 1.00005 399.00005 399 64 64 25536 1634304
+150	2786100 9144 87 128077 1.00005 399.00005 399 64 64 25536 1634304
+151	2795244 9144 87 128077 1.00005 399.00005 399 64 64 25536 1634304
+152	2804388 10341 87 128077 1.00005 399.00005 399 5e-05 5e-05 0.01995 9.9749999999999e-07
+153	2814729 6590 91 52141 1.000050081524 121.500120313592 229 14 64 3306 52684
+154	2821319 6590 91 52141 1.000050081524 121.500120313592 229 14 64 3306 52684
+155	2827909 25 91 91 1.000050081524 1.000050081524 1 64 64 64 4096
+156	2827934 25 91 91 1.000050081524 1.000050081524 1 64 64 64 4096
+157	2827959 6590 91 52141 1.000050081524 121.500120313592 229 14 64 3306 52684
+158	2834549 51 91 205 1.000050081524 1.500572165331 2 36 36 72 2592
+159	2834600 16243 96 52133 1.000050200138 121.500119941991 553 14 140 48464 6368176
+160	2850843 16217 96 52133 1.000050200138 121.500119941991 552 14 140 48400 6364080
+161	2867060 25 96 96 1.000050200138 1.000050200138 1 64 64 64 4096
+162	2867085 16231 97 52131 1.000050200138 121.500119856284 553 14 140 48464 6368176
+163	2883316 16205 97 52131 1.000050200138 121.500119856284 552 14 140 48400 6364080
+164	2899521 25 97 97 1.000050200138 1.000050200138 1 64 64 64 4096
+165	2899546 28143 104 128097 1.000050744961 399.000050579419 951 14 140 78116 8851104
+166	2927689 28118 104 128097 1.000050744961 399.000050579419 950 14 140 78052 8847008
+167	2955807 11943 104 128097 1.000050744961 399.000050579419 399 64 140 29716 2487024
+168	2967750 18528 106 128104 1.000050850425 399.000050667128 620 64 140 56476 5965904
+169	2986278 18528 106 128104 1.000050850425 399.000050667128 620 64 140 56476 5965904
+170	3004806 11929 106 128104 1.000050850425 399.000050667128 399 64 64 25536 1634304
+171	3016735 18726 108 128111 1.000050898149 399.000050773231 628 14 140 58838 6382372
+172	3035461 11926 108 128111 1.000050898149 399.000050773231 399 64 140 26980 1928880
+173	3047387 11926 108 128111 1.000050898149 399.000050773231 399 64 140 26980 1928880
+174	3059313 9128 110 52143 1.000050972498 121.500120370989 315 14 140 14738 1614252
+175	3068441 9128 110 52143 1.000050972498 121.500120370989 315 14 140 14738 1614252
+176	3077569 240 110 2762 1.000050972498 9.000050905373 9 64 64 576 36864
+177	3077809 14306 132 128247 1.5 400 798 76 76 60648 4609248
+178	3092115 14306 138 128260 1.5 400 798 84 84 67032 5630688
+179	3106421 4862 139 128246 1.5 400 280 28 28 7840 219520
+180	3111283 9187 141 128268 1.5 400 521 36 112 37072 3385984
+181	3120470 9708 141 128268 1.5 400 521 512 1120 413280 375710720
+182	3130178 72660 141 128268 0.1 400 4000 0 16320 4127680 37659545600
+183	3202838 13441 141 128268 1.5 400 722 0 1020 52739 26891297
+184	3216279 8432 143 128289 1.5 400 521 0 0.000454 0.000454 2.06116e-07
+185	3224711 9708 143 128289 1.5 400 521 512 1120 413280 375710720
+186	3234419 72660 143 128289 0.1 400 4000 0 16320 4127680 37659545600
+187	3307079 17900 143 128289 1.5 400 723 24000000 24000000 17352000000 4.16448e+17
+188	3324979 14004 143 128289 1.5 400 723 14 140 79814 9810276
+189	3338983 57560 144 128291 1.5 400 2890 0 2 2891 4337
+190	3396543 17105 154 128081 1.50005 399.00005 722 14 140 79750 9806180
+191	3413648 6516 154 128081 1.50005 399.00005 279 64 64 17856 1142784
+192	3420164 6516 154 128081 1.50005 399.00005 279 64 64 17856 1142784
+193	3426680 12308 154 128081 1.50005 399.00005 521 14 140 51610 5866580
+194	3438988 17001 154 128081 1.50005 399.00005 520 5e-05 0.081697 0.860900970813 0.04089981564438
+195	3455989 15806 157 52139 1.500050081524 121.50012024578 537 14 140 48190 6361140
+196	3471795 26 157 157 1.500050081524 1.500050081524 1 64 64 64 4096
+197	3471821 26 157 157 1.500050081524 1.500050081524 1 64 64 64 4096
+198	3471847 26 157 157 1.500050081524 1.500050081524 1 64 64 64 4096
+199	3471873 26 157 157 1.500050081524 1.500050081524 1 64 64 64 4096
+200	3471899 26 157 157 1.500050081524 1.500050081524 1 36 36 36 1296
+201	3471925 26 161 161 1.500050460133 1.500050460133 1 64 64 64 4096
+202	3471951 26 161 161 1.500050460133 1.500050460133 1 64 64 64 4096
+203	3471977 26 161 161 1.500050460133 1.500050460133 1 64 64 64 4096
+204	3472003 26 161 161 1.500050460133 1.500050460133 1 64 64 64 4096
+205	3472029 26 161 161 1.500050460133 1.500050460133 1 36 36 36 1296
+206	3472055 26 165 165 1.500050592219 1.500050592219 1 64 64 64 4096
+207	3472081 26 165 165 1.500050592219 1.500050592219 1 64 64 64 4096
+208	3472107 26 165 165 1.500050592219 1.500050592219 1 64 64 64 4096
+209	3472133 26 165 165 1.500050592219 1.500050592219 1 64 64 64 4096
+210	3472159 26 165 165 1.500050592219 1.500050592219 1 36 36 36 1296
+211	3472185 16212 169 52137 1.500050633867 121.500120054946 552 14 140 48400 6364080
+212	3488397 26 169 169 1.500050633867 1.500050633867 1 64 64 64 4096
+213	3488423 26 169 169 1.500050633867 1.500050633867 1 64 64 64 4096
+214	3488449 26 169 169 1.500050633867 1.500050633867 1 64 64 64 4096
+215	3488475 26 169 169 1.500050633867 1.500050633867 1 64 64 64 4096
+216	3488501 26 169 169 1.500050633867 1.500050633867 1 36 36 36 1296
+217	3488527 25 173 173 1.50005068307 1.50005068307 1 64 64 64 4096
+218	3488552 25 173 173 1.50005068307 1.50005068307 1 64 64 64 4096
+219	3488577 25 173 173 1.50005068307 1.50005068307 1 64 64 64 4096
+220	3488602 25 173 173 1.50005068307 1.50005068307 1 64 64 64 4096
+221	3488627 25 173 173 1.50005068307 1.50005068307 1 36 36 36 1296
+222	3488652 6800 177 52102 1.500051082658 121.500075156797 229 14 140 31858 4453492
+223	3495452 26 177 177 1.500051082658 1.500051082658 1 64 64 64 4096
+224	3495478 26 177 177 1.500051082658 1.500051082658 1 64 64 64 4096
+225	3495504 3438 177 52102 1.500051082658 121.500075156797 116 14 140 16038 2238692
+226	3498942 6774 177 52102 1.500051082658 121.500075156797 228 36 112 25460 2848784
+227	3505716 26 179 179 1.500051082658 1.500051082658 1 28 28 28 784
+228	3505742 26 181 181 1.500051082658 1.500051082658 1 36 36 36 1296
+229	3505768 27 181 181 1.500051082658 1.500051082658 1 512 512 512 262144
+230	3505795 74060 181 128301 0.1 400 4000 0 5120 5120 26214400
+231	3579855 26 181 181 1.500051082658 1.500051082658 1 21 21 21 441
+232	3579881 31 185 185 1.500521082658 1.500521082658 1 0.00047 0.00047 0.00047 2.209e-07
+233	3579912 27 185 185 1.500521082658 1.500521082658 1 512 512 512 262144
+234	3579939 74060 185 128301 0.1 400 4000 0 5120 5120 26214400
+235	3653999 7915 185 52102 1.500521082658 121.500075156797 228 24000000 24000000 5472000000 1.31328e+17
+236	3661914 6547 185 52109 1.500521082658 121.500085156797 228 14 64 3242 48588
+237	3668461 25276 186 52128 1.500521082658 121.500119156797 912 0 2 912 1368
+238	3693737 6547 196 52127 1.500571082658 121.500119156797 228 14 64 3242 48588
+239	3700284 6547 196 52127 1.500571082658 121.500119156797 228 14 64 3242 48588
+240	3706831 6547 196 52127 1.500571082658 121.500119156797 228 14 64 3242 48588
+241	3713378 81 196 228 1.500571082658 1.500615082658 3 0 4.4e-05 4.4e-05 1.936e-09
+242	3713459 28881 199 52126 1.500571916568 121.500119099232 969 0 4.4e-05 0.014212 6.25328e-07
+243	3742340 16175 199 52135 1.500571916568 121.500119990707 551 14 140 48336 6359984
+244	3758515 16175 199 52135 1.500571916568 121.500119990707 551 14 140 48336 6359984
+245	3774690 16175 199 52135 1.500571916568 121.500119990707 551 14 140 48336 6359984
+246	3790865 28875 201 52122 1.500571980807 121.500118316391 969 0 4.4e-05 0.014212 6.25328e-07
+247	3819740 16186 201 52137 1.500571980807 121.500120054946 551 14 140 48336 6359984
+248	3835926 16186 201 52137 1.500571980807 121.500120054946 551 14 140 48336 6359984
+249	3852112 16186 201 52137 1.500571980807 121.500120054946 551 14 140 48336 6359984
+250	3868298 16186 201 52137 1.500571980807 121.500120054946 551 14 140 48336 6359984
+251	3884484 28887 203 52124 1.500572076485 121.500118514821 969 0 4.4e-05 0.014212 6.25328e-07
+252	3913371 16192 203 52133 1.500572076485 121.500119941991 551 14 140 48336 6359984
+253	3929563 16192 203 52133 1.500572076485 121.500119941991 551 14 140 48336 6359984
+254	3945755 16192 203 52133 1.500572076485 121.500119941991 551 14 140 48336 6359984
+255	3961947 6565 205 52141 1.500572165331 121.500120313592 228 14 64 3242 48588
+256	3968512 28866 211 52123 1.500572168003 121.500118494529 969 0 4.4e-05 0.014212 6.25328e-07
+257	3997378 16180 211 52131 1.500572168003 121.500119856284 551 14 140 48336 6359984
+258	4013558 16180 211 52131 1.500572168003 121.500119856284 551 14 140 48336 6359984
+259	4029738 16180 211 52131 1.500572168003 121.500119856284 551 14 140 48336 6359984
+260	4045918 28986 213 52121 1.500572234158 121.500118081524 969 0 4.4e-05 0.014212 6.25328e-07
+261	4074904 15780 213 52139 1.500572234158 121.50012024578 536 14 140 48126 6357044
+262	4090684 15780 213 52139 1.500572234158 121.50012024578 536 14 140 48126 6357044
+263	4106464 15780 213 52139 1.500572234158 121.50012024578 536 14 140 48126 6357044
+264	4122244 15780 213 52139 1.500572234158 121.50012024578 536 14 140 48126 6357044
+265	4138024 7053 215 52129 1.50057229685 121.500119231155 237 0 4.4e-05 0.003476 1.52944e-07
+266	4145077 8888 215 52143 1.50057229685 121.500120370989 306 14 140 14162 1577388
+267	4153965 8888 215 52143 1.50057229685 121.500120370989 306 14 140 14162 1577388
+268	4162853 8888 215 52143 1.50057229685 121.500120370989 306 14 140 14162 1577388
+269	4171741 10589 232 52087 1.500616165331 121.500074 443 14 140 61894 8663396
+270	4182330 6774 248 52102 1.500617248006 121.500075156797 228 14 140 31794 4449396
+271	4189104 37 248 248 1.500617248006 1.500617248006 1 9.6165348e-05 9.6165348e-05 9.6165348e-05 9.2477741559611e-09
+272	4189141 31689 263 52120 1.501100165331 121.500118 1326 0 4.4e-05 0.019448 8.55712e-07
+273	4220830 6521 279 52105 1.50110124802 121.500075156797 227 84 84 19068 1601712
+274	4227351 6521 280 52106 1.50110124802 121.500075156797 227 76 76 17252 1311152
+275	4233872 73293 280 128301 0.1 400 4000 0 6080 1380160 8391372800
+276	4307165 9094 280 52106 1.50110124802 121.500075156797 227 7.4733954e-05 0.057795265073 0.167955650735 0.003447539246301
+277	4316259 6643 280 52106 1.50110124802 121.500075156797 227 0 240 27205 4325725
+278	4322902 6755 338 128237 2 400 399 50 50 19950 997500
+279	4329657 6755 339 128238 2 400 399 50 50 19950 997500
+280	4336412 6756 350 128253 2 400 399 58 58 23142 1342236
+281	4343168 6756 352 128254 2 400 399 58 58 23142 1342236
+282	4349924 6756 358 128244 2 400 399 28 28 11172 312816
+283	4356680 6756 359 128245 2 400 399 28 28 11172 312816
+284	4363436 6756 368 128266 2 400 399 36 36 14364 517104
+285	4370192 7155 368 128266 2 400 399 512 512 204288 104595456
+286	4377347 72066 368 128266 0.1 400 4000 0 5120 2037760 10433331200
+287	4449413 6643 368 128266 2 400 399 0 31 6229 128003
+288	4456056 6756 369 128267 2 400 399 36 36 14364 517104
+289	4462812 7155 369 128267 2 400 399 512 512 204288 104595456
+290	4469967 72066 369 128267 0.1 400 4000 0 5120 2037760 10433331200
+291	4542033 6639 369 128267 2 400 399 0 31 6357 135193
+292	4548672 6357 382 128283 2 400 399 0 0 0 0
+293	4555029 7155 382 128283 2 400 399 512 512 204288 104595456
+294	4562184 72066 382 128283 0.1 400 4000 0 5120 2037760 10433331200
+295	4634250 9150 382 128283 2 400 399 24000000 24000000 9576000000 2.29824e+17
+296	4643400 6756 382 128283 2 400 399 64 64 25536 1634304
+297	4650156 30170 383 128285 2 400 1594 0 2 1595 2393
+298	4680326 6357 385 128286 2 400 399 0 0 0 0
+299	4686683 7155 385 128286 2 400 399 512 512 204288 104595456
+300	4693838 72066 385 128286 0.1 400 4000 0 5120 2037760 10433331200
+301	4765904 9150 385 128286 2 400 399 24000000 24000000 9576000000 2.29824e+17
+302	4775054 6756 385 128286 2 400 399 64 64 25536 1634304
+303	4781810 30170 386 128288 2 400 1594 0 2 1595 2393
+304	4811980 9126 433 128079 2.00005 399.00005 398 64 64 25472 1630208
+305	4821106 9126 433 128079 2.00005 399.00005 398 64 64 25472 1630208
+306	4830232 9126 433 128079 2.00005 399.00005 398 64 64 25472 1630208
+307	4839358 9126 433 128079 2.00005 399.00005 398 64 64 25472 1630208
+308	4848484 10320 433 128079 2.00005 399.00005 398 5e-05 5e-05 0.0199 9.9499999999999e-07
+309	4858804 9126 434 128080 2.00005 399.00005 398 64 64 25472 1630208
+310	4867930 9126 434 128080 2.00005 399.00005 398 64 64 25472 1630208
+311	4877056 9126 434 128080 2.00005 399.00005 398 64 64 25472 1630208
+312	4886182 9126 434 128080 2.00005 399.00005 398 64 64 25472 1630208
+313	4895308 10320 434 128080 2.00005 399.00005 398 5e-05 5e-05 0.0199 9.9499999999999e-07
+314	4905628 4797 499 51957 2.000702 121.000802 201 140 140 28140 3939600
+315	4910425 3362 512 51972 2.000703097619 121.000803169 113 140 140 15820 2214800
+316	4913787 6762 998 128241 4 400 399 78 78 31122 2427516
+317	4920549 6762 999 128242 4 400 399 78 78 31122 2427516
+318	4927311 6711 1328 127695 5 398 396 78 78 30888 2409264
+319	4934022 6711 1329 127696 5 398 396 78 78 30888 2409264
+320	4940733 151319 2964 128252 10 400 7801 50 50 390050 19502500
+321	5092052 151320 2979 128261 10 400 7801 58 58 452458 26242564
+322	5243372 6646 2987 128270 10 400 391 28 28 10948 306544
+323	5250018 6646 2999 128276 10 400 391 36 36 14076 506736
+324	5256664 7037 2999 128276 10 400 391 512 512 200192 102498304
+325	5263701 72072 2999 128276 0.1 400 4000 0 5120 1996800 10223616000
+326	5335773 6526 2999 128276 10 400 391 0 31 6205 132325
+327	5342299 6255 3015 128298 10 400 391 0 0 0 0
+328	5348554 7037 3015 128298 10 400 391 512 512 200192 102498304
+329	5355591 72072 3015 128298 0.1 400 4000 0 5120 1996800 10223616000
+330	5427663 8992 3015 128298 10 400 391 24000000 24000000 9384000000 2.25216e+17
+331	5436655 6646 3015 128298 10 400 391 64 64 25024 1601536
+332	5443301 29666 3016 128300 10 400 1562 0 2 1563 2345
+333	5472967 8968 3077 128078 10.00005 399.00005 390 64 64 24960 1597440
+334	5481935 8968 3077 128078 10.00005 399.00005 390 64 64 24960 1597440
+335	5490903 8968 3077 128078 10.00005 399.00005 390 64 64 24960 1597440
+336	5499871 8968 3077 128078 10.00005 399.00005 390 64 64 24960 1597440
+337	5508839 10138 3077 128078 10.00005 399.00005 390 5e-05 5e-05 0.0195 9.7499999999999e-07
+338	5518977 19797 3297 52125 10.500075262285 121.500118945317 663 0 4.4e-05 0.009724 4.27856e-07
+339	5538774 6599 3297 52098 10.500075262285 121.500074945317 221 140 140 30940 4331600
+340	5545373 6599 3297 52098 10.500075262285 121.500074945317 221 140 140 30940 4331600
+341	5551972 6599 3297 52098 10.500075262285 121.500074945317 221 140 140 30940 4331600
+342	5558571 336 3933 49095 11.512217 114.044557 14 140 140 1960 274400
+343	5558907 336 3933 49095 11.512217 114.044557 14 140 140 1960 274400
+344	5559243 336 3933 49095 11.512217 114.044557 14 140 140 1960 274400
+345	5559579 336 3933 49095 11.512217 114.044557 14 140 140 1960 274400
+346	5559915 132720 4743 128243 13 400 7800 78 78 608400 47455200
+347	5692635 10140 53015 127697 125 398 552 104 104 57408 5970432
+348	5702775 74102 128301 128301 0.1 400 4000 0 0 0 0
+349	5776877 74102 128301 128301 0.1 400 4000 0 0 0 0
+350	5850979 74102 128301 128301 0.1 400 4000 0 0 0 0
+351	5925081 74102 128301 128301 0.1 400 4000 0 0 0 0
+352	5999183 74102 128301 128301 0.1 400 4000 0 0 0 0
+353	6073285 74102 128301 128301 0.1 400 4000 0 0 0 0
+354	6147387 74102 128301 128301 0.1 400 4000 0 0 0 0
+355	6221489 74102 128301 128301 0.1 400 4000 0 0 0 0
+356	6295591 74102 128301 128301 0.1 400 4000 0 0 0 0
+357	6369693 74102 128301 128301 0.1 400 4000 0 0 0 0
+358	6443795 74102 128301 128301 0.1 400 4000 0 0 0 0
+359	6517897 74102 128301 128301 0.1 400 4000 0 0 0 0
+
